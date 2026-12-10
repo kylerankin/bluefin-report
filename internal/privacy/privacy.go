@@ -383,9 +383,10 @@ func (r *redactor) addresses(s string) string {
 				}
 			}
 			// The token may start with the end of a label ("de:" of "node:"), so retry
-			// after its colon. "::" separates namespaces (core::f32::), not a label.
+			// after its colon. "::" separates namespaces (core::f32::), not a label,
+			// while ":::" is a label colon before a "::" IPv6 prefix (ip:::ffff:192.0.2.7).
 			_, rest, ok := strings.Cut(s[start:end], ":")
-			if !ok || strings.HasPrefix(rest, ":") {
+			if !ok || (strings.HasPrefix(rest, ":") && !strings.HasPrefix(rest, "::")) {
 				break // versions, times, unit names
 			}
 			start = end - len(rest)
